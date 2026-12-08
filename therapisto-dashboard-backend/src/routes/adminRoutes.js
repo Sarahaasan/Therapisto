@@ -19,6 +19,7 @@ router.use(protect, requireRole("admin"));
 
 router.get("/me", admin.me);
 router.get("/stats", admin.stats);
+router.get("/requests", admin.listRequests);
 router.get("/doctors", admin.listDoctors);
 router.get("/doctors/:id", admin.getDoctor);
 router.patch("/doctors/:id/status", admin.setDoctorStatus);

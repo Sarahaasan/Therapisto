@@ -1,5 +1,4 @@
 
-import { useState } from "react";
 import { Routes, Route, Outlet, Navigate } from "react-router-dom";
 import Header from "./componants/Header";
 import Footer from "./componants/Footer";
@@ -8,10 +7,11 @@ import Signup from "./componants/signupCopmonants/Signup";
 import Client from "./componants/signupCopmonants/Client";
 import Doctor from "./componants/signupCopmonants/Doctor";
 import NotFound from "./componants/NotFound";
-import AdminLayout from "./componants/admin/AdminLayout";
+import AdminArea from "./componants/admin/AdminArea";
 import DoctorsList from "./componants/admin/DoctorsList";
 import DoctorDetails from "./componants/admin/DoctorDetails";
-import { initialDoctors } from "./data/doctors";
+import Reports from "./componants/admin/Reports";
+import JoinRequests from "./componants/admin/JoinRequests";
 
 // Layout الموقع العادي (Header + Footer)
 const PublicLayout = () => (
@@ -27,11 +27,6 @@ const PublicLayout = () => (
 const Soon = ({ title }) => <h1 className="text-2xl font-bold">{title}</h1>;
 
 const App = () => {
-	// بيانات تجريبية للداشبورد — هتتبدل بـ API بعدين
-	const [doctors, setDoctors] = useState(initialDoctors);
-	const setStatus = (id, status) =>
-		setDoctors((list) => list.map((d) => (d.id === id ? { ...d, status } : d)));
-
 	return (
 		<Routes>
 			<Route element={<PublicLayout />}>
@@ -43,12 +38,13 @@ const App = () => {
 				<Route path="*" element={<NotFound/>} />
 			</Route>
 
-			<Route path="/admin" element={<AdminLayout doctors={doctors} setStatus={setStatus} />}>
+			{/* /admin محمية بتسجيل دخول الإدارة، والبيانات بتيجي من الـ API */}
+			<Route path="/admin" element={<AdminArea />}>
 				<Route index element={<Navigate to="doctors" replace />} />
 				<Route path="doctors" element={<DoctorsList />} />
 				<Route path="doctors/:id" element={<DoctorDetails />} />
-				<Route path="requests" element={<Soon title="طلبات الانضمام" />} />
-				<Route path="reports" element={<Soon title="التقارير" />} />
+				<Route path="requests" element={<JoinRequests />} />
+				<Route path="reports" element={<Reports />} />
 				<Route path="settings" element={<Soon title="الإعدادات" />} />
 			</Route>
 		</Routes>

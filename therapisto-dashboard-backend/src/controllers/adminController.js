@@ -79,6 +79,20 @@ exports.listDoctors = catchAsync(async (req, res) => {
   });
 });
 
+// GET /api/admin/requests   (طلبات الانضمام: الأطباء اللي لسه مستنيين المراجعة، الأحدث الأول)
+exports.listRequests = catchAsync(async (req, res) => {
+  const requests = await User.find({
+    role: "doctor",
+    "doctorProfile.status": "pending",
+  }).sort({ createdAt: -1 });
+
+  res.json({
+    success: true,
+    count: requests.length,
+    requests: requests.map(toDoctorDTO),
+  });
+});
+
 // GET /api/admin/doctors/:id
 exports.getDoctor = catchAsync(async (req, res) => {
   const doc = await findDoctor(req.params.id);
