@@ -13,6 +13,8 @@ import DoctorDetails from "./componants/admin/DoctorDetails";
 import Reports from "./componants/admin/Reports";
 import JoinRequests from "./componants/admin/JoinRequests";
 
+import Home from "./componants/Home/Home.jsx"
+
 // Layout الموقع العادي (Header + Footer)
 const PublicLayout = () => (
 	<div className="min-h-screen flex flex-col">
@@ -30,7 +32,7 @@ const App = () => {
 	return (
 		<Routes>
 			<Route element={<PublicLayout />}>
-				<Route path="/" element={<div>Home</div>} />
+				<Route path="/" element={<Home/>} />
 				<Route path="/login" element={<Login/>} />
 				<Route path="/signup" element={<Signup/>} />
 				<Route path="/signup/doctor" element={<Doctor/>} />
